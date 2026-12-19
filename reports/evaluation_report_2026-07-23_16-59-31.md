@@ -9,7 +9,7 @@
 ## Executive Summary
 
 | Metric | Score |
-|--------|-------|
+| -------- | ------- |
 | **Overall Response Quality** | 9.0/10 |
 | **Overall Tool Usage** | 7.92/10 |
 | **Combined Overall Score** | **8.46/10** |
@@ -17,7 +17,7 @@
 ### Response Quality Metrics
 
 | Dimension | Average | Min | Max |
-|-----------|---------|-----|-----|
+| ----------- | --------- | ----- | ----- |
 | ACCURACY | 9.08/10 | 7 | 10 |
 | RELEVANCE | 9.42/10 | 7 | 10 |
 | COMPLETENESS | 8.58/10 | 5 | 10 |
