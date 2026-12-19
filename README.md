@@ -18,27 +18,31 @@ EcoHome is a smart-home energy start-up that helps customers with solar panels, 
 ## Project Structure
 
 ```txt
-ecohome_starter/
+ecohome_solution/
 ├── models/
 │   ├── __init__.py
 │   └── energy.py              # Database models for energy data
 ├── data/
-│   └── documents/
-│       ├── tip_device_best_practices.txt
-│       └── tip_energy_savings.txt
+│   ├── documents/             # 7 energy-saving tip documents (2 original + 5 added)
+│   ├── energy_data.db         # SQLite database (created by 01_db_setup.ipynb)
+│   └── vectorstore/           # ChromaDB vector store (created by 02_rag_setup.ipynb)
+├── docs/                      # Project overview, instructions, rubric, notes
+├── reports/                   # Generated evaluation reports
+├── tests/                     # Pytest suite (70 tests)
 ├── agent.py                   # Main Energy Advisor agent
 ├── tools.py                   # Agent tools (weather, pricing, database, RAG)
 ├── requirements.txt           # Python dependencies
-├── 01_db_setup.ipynb         # Database setup and sample data
-├── 02_rag_setup.ipynb        # RAG pipeline setup
-├── 03_agent_evaluation.ipynb # Agent testing and evaluation
-├── 04_agent_run.ipynb        # Running the agent with examples
+├── 01_db_setup.ipynb          # Database setup and sample data
+├── 02_rag_setup.ipynb         # RAG pipeline setup
+├── 03_run_and_evaluate.ipynb  # System prompt, test cases, agent run, evaluation
 └── README.md                  # This file
 ```
 
 ## Setup Instructions
 
 ### 1. Install Dependencies
+
+Developed with **Python 3.14**. Install the required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -59,8 +63,15 @@ Execute the notebooks in order:
 
 1. **01_db_setup.ipynb** - Set up the database and populate with sample data
 2. **02_rag_setup.ipynb** - Configure the RAG pipeline for energy tips
-3. **03_agent_evaluation.ipynb** - Test and evaluate the agent
-4. **04_agent_run.ipynb** - Run the agent with example scenarios
+3. **03_run_and_evaluate.ipynb** - Craft the system prompt, run the 12 test cases, and generate the evaluation report
+
+### 4. Run the Tests (optional)
+
+```bash
+pytest tests/ -v
+```
+
+The suite contains 70 unit tests covering the agent, database models, and tools. The LLM is mocked, so the suite runs without valid API credentials.
 
 ## Agent Capabilities
 
